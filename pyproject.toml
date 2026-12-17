@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-transcript-publisher"
+version = "0.1.0"
+description = "Export Claude Code and Codex CLI transcripts to HTML and Markdown, with redaction before anything is shared."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+dependencies = ["markdown-it-py>=4.0,<5"]
+authors = [{ name = "NHTanvir" }]
+keywords = ["claude-code", "codex-cli", "transcript", "markdown", "html", "gist", "redaction"]
+classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent", "Typing :: Typed"]
+
+[project.scripts]
+atp = "agent_transcript_publisher.cli:main"
+agent-transcript-publisher = "agent_transcript_publisher.cli:main"
+
+[dependency-groups]
+dev = ["pytest==9.2.0", "ruff==0.17.7", "mypy==2.4.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent_transcript_publisher"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+preview = true
+explicit-preview-rules = true
+select = ["E", "F", "I", "UP", "B", "PLW1514"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/agent_transcript_publisher/render_html.py" = ["E501"]
+"src/agent_transcript_publisher/archive.py" = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
